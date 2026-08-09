@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 213 51% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 213 51% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 51% 12%;
+    --primary: 226 82% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 214 20% 96%;
+    --secondary-foreground: 213 51% 12%;
+    --accent: 214 20% 96%;
+    --accent-foreground: 213 51% 12%;
+    --destructive: 353 66% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 226 82% 55%;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "ss01", "tnum";
+  }
+
+  ::selection {
+    background: #2f5bea;
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .num {
+    @apply font-mono tabular;
+    font-feature-settings: "tnum";
+  }
+  .label-xs {
+    @apply text-[10px] font-semibold uppercase tracking-[0.15em] text-muted/70;
+  }
+  .label-sm {
+    @apply text-[11px] font-semibold uppercase tracking-[0.13em] text-muted/80;
+  }
+  .grid-paper {
+    background-image: linear-gradient(rgba(15, 27, 45, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 27, 45, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .weave-paper {
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 22px);
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(15, 27, 45, 0.16);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Deep ink canvas used on the marketing surface */
+.ink-canvas {
+  background:
+    radial-gradient(1100px 560px at 8% -12%, rgba(47, 91, 234, 0.20), transparent 58%),
+    radial-gradient(820px 500px at 96% 2%, rgba(14, 159, 151, 0.16), transparent 60%),
+    #0a1220;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
